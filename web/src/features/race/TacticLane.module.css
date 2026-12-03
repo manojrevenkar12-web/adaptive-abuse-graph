@@ -7,7 +7,7 @@
 }
 .row {
   display: grid;
-  grid-template-columns: 9rem 1fr;
+  grid-template-columns: 9rem minmax(0, 1fr);
   gap: var(--space-3);
   align-items: baseline;
   font-size: var(--step--1);
@@ -24,7 +24,7 @@
   align-items: baseline;
 }
 .step {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .arrow {
   color: var(--ink-muted);
@@ -39,6 +39,6 @@
 }
 @media (max-width: 640px) {
   .row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
