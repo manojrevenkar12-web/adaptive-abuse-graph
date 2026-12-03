@@ -1,0 +1,31 @@
+# Attacker economics and tactics. Each campaign adapts daily by probing the live defence.
+value_per_active_account: 0.15      # EUR earned per spam account that becomes active
+value_per_takeover: 4.0
+costs:                               # EUR per attempt
+  infra: {datacenter: 0.0008, residential_proxy: 0.04, vpn: 0.006, tor: 0.0}
+  new_fingerprint: 0.02              # cost of a fresh device fingerprint
+  mimic_names: 0.004
+  human_timing: 0.012                # slower, human-like form filling
+  antidetect_browser: 0.03           # browser fingerprints that hang together like a real one
+  captcha_solver: 0.003
+  pow_low: 0.0005
+  pow_high: 0.012
+  sms_verification: 0.12
+budgets: {bulk_signup: [40, 160], takeover: [10, 40]}   # EUR per day, drawn per campaign
+campaigns_per_season: {bulk_signup: 7, takeover: 3}
+probe_signups: 40                    # black-box probes per candidate tactic per day
+switch_margin: 0.10                  # switch tactic if expected value improves by 10%
+poison_share: 0.5                    # share of bulk campaigns that file "not spam" feedback
+tactic_space:
+  infra: [datacenter, residential_proxy, vpn, tor]
+  fp_reuse: [40, 6, 1]               # accounts per device fingerprint
+  names: [random, mimic]
+  timing: [bot, human]
+  browser: [cheap, antidetect]
+  pacing: [burst, spread]
+  solver: [false, true]
+  sms: [false, true]
+start_tactic: {infra: datacenter, fp_reuse: 40, names: random, timing: bot, browser: cheap, pacing: burst, solver: false, sms: false}
+heldout_new_tactics:                 # appear only in the held-out split
+  sleep_days: 5                      # accounts stay quiet for 5 days before spamming
+  start_infra_mix: [residential_proxy, vpn]   # and start with residential proxies or VPN exits, human-like

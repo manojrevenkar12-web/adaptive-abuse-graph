@@ -1,0 +1,52 @@
+# Actions, their friction for real users and their effect on attackers.
+actions: [allow, pow_low, pow_high, captcha, step_up, review, block]
+legit_abandon:                       # share of real users who give up
+  allow: 0.0
+  pow_low: 0.0
+  pow_high: 0.02
+  captcha: 0.04
+  step_up: {default: 0.12, vpn: 0.30, tor: 0.40}   # privacy users refuse phone verification
+  review: 0.08
+  block: 1.0
+attacker_pass:
+  captcha: {solver: 0.85, none: 0.05}
+  step_up: {sms: 0.90, none: 0.0}
+damage:                               # EUR-equivalent harm
+  bulk_signup: 1.6                   # per abusive account let through: what the response policy weighs at signup
+  spam_message: 0.008                # per spam message delivered: what the report counts
+  takeover: 25.0
+friction_cost:                        # EUR-equivalent cost of a real user's friction (a product decision)
+  lost_signup: 20.0                   # some become paying users; all of them were trusting us with their mail
+  challenge: 0.15
+  privacy_user_multiplier: 2.0        # losing a Tor/VPN user costs more: they are the mission
+model:
+  retrain_every_days: 7
+  drift_psi_retrain: 0.5
+  max_iter: 120
+  learning_rate: 0.08
+  max_leaf_nodes: 31
+sending_ramp:                         # new accounts earn their sending limit; nobody is asked who they are
+  new_account_days: 7
+  messages_per_day: 10                # a fresh account sends at most 10 messages a day in its first week
+  legit_hit_share: 0.03               # share of real new accounts that run into the limit once
+  attacker_value_share: 0.35          # what a spam account is still worth to an attacker under the ramp
+privacy_guard:                        # a score alone never blocks or phone-verifies a VPN/Tor user
+  evidence_cluster_abuse_share: 0.5   # ...unless their cluster is mostly confirmed abuse
+  evidence_device_seen: 3             # ...or their device opened 3+ accounts
+graph:
+  window_days: 14
+  min_component_takedown: 3
+  takedown_abuse_share: 0.6
+login:
+  actions: [allow, step_up, block]
+  legit_step_up_abandon: 0.03
+  legit_block_ticket_cost: 8.0
+agent:
+  proposals_per_day: 3
+  gate:
+    backtest_days: 3
+    min_matches: 15
+    max_legit_share: 0.02
+  canary_share: 0.1
+  rollback_legit_loss: 3            # roll back a rule if it costs more than 3 real signups on canary
+  simulated_planner: {correct: 0.65, overbroad: 0.25, wrong_cluster: 0.10}

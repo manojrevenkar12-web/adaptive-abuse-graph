@@ -1,0 +1,31 @@
+:root {
+  --page: #e9eeec;
+  --panel: #fbfcfb;
+  --rule: #c5d0cb;
+  --ink: #13211c;
+  --ink-muted: #4d5c56;
+  /* the two designs every chart compares (validated: scripts/validate_palette.js, light, surface #fbfcfb) */
+  --status-quo: #b45309;
+  --platform: #1d6fa5;
+  /* gate status: always with an icon and a word */
+  --pass: #1f7a4d;
+  --fail: #b42318;
+  --focus: #1d6fa5;
+
+  --font: "Public Sans Variable", system-ui, sans-serif;
+  --step--1: 0.8125rem;
+  --step-0: 0.9375rem;
+  --step-1: 1.125rem;
+  --step-2: 1.5rem;
+  --step-3: 2.5rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --radius: 4px;
+  --dur-quick: 180ms;
+  --dur-standard: 280ms;
+}

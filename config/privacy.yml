@@ -1,0 +1,7 @@
+# What the detectors may see. The defaults are the deployed setting.
+ip: prefix24                 # never the full address
+device_salt_days: 7          # device fingerprints are salted; links break when the salt rotates
+dp_epsilon_per_count: 1.0    # Laplace noise on per-prefix counts used as features
+sweep:
+  device_salt_days: [1, 7, 30]
+  dp_epsilon_per_count: [0.25, 1.0, 4.0, null]   # null = no noise

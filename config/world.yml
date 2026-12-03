@@ -1,0 +1,29 @@
+# The simulated mail service. Truth lives here; detectors never read it.
+days: 21                 # per season
+burn_in_days: 6          # first days: rules only, labels accumulate for the first model
+existing_accounts: 40000 # accounts that can be logged into (account takeover)
+legit:
+  signups_per_day: 1400
+  logins_per_day: 5000
+  # network mix of real users of a privacy-first service: many use VPN and Tor
+  net_mix: {residential: 0.58, mobile: 0.18, vpn: 0.14, tor: 0.06, datacenter: 0.04}
+  restricted_country_share: 0.05   # users in censored countries (mostly Tor / VPN)
+  password_reuse: 0.03             # share of accounts whose password is in a leaked list
+  new_device_login: 0.05
+pools:                   # how many /24 prefixes each network type has
+  residential: 900000
+  mobile: 1500          # carrier NAT: many legit users share one prefix
+  vpn: 260              # VPN exits: shared by legit users and attackers
+  tor: 110
+  datacenter: 4000
+  dc_attacker: 60       # cheap hosting the attackers rent
+  residential_proxy: 3000   # proxy networks resell the same home connections to many customers
+spam:
+  messages_per_active_account_per_day: 60
+  downstream_catch_per_day: 0.30   # the existing content filter eventually flags an account
+labels:
+  delay_days: 2                    # analyst and downstream labels arrive late
+  presumed_legit_after_days: 7     # quiet accounts become "legit" labels (sleepers poison this)
+  analyst_capacity_per_day: 120
+  analyst_minutes_per_review: 3
+  analyst_accuracy: 0.95

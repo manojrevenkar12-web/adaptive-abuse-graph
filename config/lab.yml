@@ -1,0 +1,15 @@
+designs:
+  - {name: rules, label: "Status quo: rate limits, datacenter blocks, CAPTCHA for VPN/Tor"}
+  - {name: model, label: "Supervised model on signup features"}
+  - {name: graph, label: "Model + graph features + cluster takedown"}
+  - {name: platform, label: "Graph + cost-based responses + gated agent + trusted labels"}
+  - {name: platform_no_gate, label: "Ablation: agent rules applied without the backtest gate"}
+  - {name: platform_naive_labels, label: "Ablation: user feedback taken as labels (poisonable)"}
+  - {name: platform_static, label: "Ablation: never retrained"}
+  - {name: platform_no_ramp, label: "Ablation: no sending limit for new accounts"}
+gates:                       # fixed before the held-out run
+  spam_reduction_vs_rules: 0.5              # at least half less spam delivered
+  legit_loss_max: 0.03                      # at most 3% of real signups lost
+  privacy_user_loss_max: 0.06               # at most 6% of real Tor/VPN signups lost
+  takeovers_reduction_vs_rules: 0.5
+bootstrap: {samples: 2000}
